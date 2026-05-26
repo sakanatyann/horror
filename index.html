@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ホラー診断</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="quiz-panel" aria-live="polite">
+        <div class="topline">
+          <span class="seal">深夜版</span>
+          <span id="progressText">診断前</span>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <section id="startView" class="view active">
+          <p class="eyebrow">Horror Taste Diagnostic</p>
+          <h1>あなたを一番ぞくっとさせるホラーは？</h1>
+          <p class="lead">
+            直感で答えるだけで、あなたの怖がり方を4つのタイプから診断します。
+          </p>
+          <div class="feature-strip" aria-label="診断の特徴">
+            <span>8問</span>
+            <span>1分</span>
+            <span>結果画像つき</span>
+          </div>
+          <button class="primary-button" id="startButton" type="button">
+            診断をはじめる
+          </button>
+        </section>
+
+        <section id="questionView" class="view">
+          <p class="question-count" id="questionCount"></p>
+          <h2 id="questionTitle"></h2>
+          <div class="answers" id="answers"></div>
+        </section>
+
+        <section id="resultView" class="view result-view">
+          <p class="eyebrow">Your Horror Type</p>
+          <div class="result-layout">
+            <div class="result-visual">
+              <img id="resultImage" src="" alt="" />
+            </div>
+            <div class="result-main">
+              <h2 id="resultTitle"></h2>
+              <p class="result-copy" id="resultCopy"></p>
+            </div>
+          </div>
+          <div class="result-meta">
+            <div>
+              <span>怖さの入口</span>
+              <strong id="resultTrigger"></strong>
+            </div>
+            <div>
+              <span>おすすめ</span>
+              <strong id="resultRecommend"></strong>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="secondary-button" id="saveImageButton" type="button">
+              画像で保存
+            </button>
+            <button class="secondary-button" id="shareButton" type="button">
+              結果をコピー
+            </button>
+            <button class="primary-button" id="restartButton" type="button">
+              もう一度診断
+            </button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
